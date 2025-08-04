@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="app"></div>
+  <div id="root"></div>
+  <div id="root2"></div>
+  <div class="name" id="text"></div>
+  <style>
+    .x-enter-active,
+    .x-leave-active {
+      transition: opacity 3s ease;
+    }
+
+    .x-enter-from,
+    .x-leave-to {
+      opacity: 0;
+    }
+  </style>
+
+  <script type="module">
+    import {
+      h,
+      render,
+      Text,
+      Fragment,
+      ref,
+      getCurrentInstance,
+      onBeforeMount,
+      onMounted,
+      onBeforeUpdate,
+      onUpdated,
+      provide,
+      inject,
+      Teleport,
+      Transition,
+      KeepAlive,
+      defineAsyncComponent
+    } from "./runtime-dom.js";
+
+    const comp = import('/packages/runtime-dom/dist/asyncComponent.js')
+    const index = 2;
+    let i = 0;
+    const MyComponent = defineAsyncComponent({
+      loader: () => {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (i++ === 2) {
+            resolve({
+            render: () => {
+              return h('div', 'hello');
+            }
+          })
+          } else {
+            reject({
+            render: () => {
+              return h('div', 'hello');
+            }
+          })
+          }
+
+        }, 3000);
+      })
+    },
+    timeout: 1000,
+    errorComponent: {
+      render: () => {
+        return h('div', 'error~~~')
+      }
+    },
+    delay: 500,
+    loadingComponent: {
+      render: () => {
+        return h('div', 'loading~~')
+      }
+    },
+    onError(err, retry, fail, i) {
+      console.log(err, retry, fail, i);
+      setTimeout(() => {
+        retry();
+        console.log('重新加载中');
+      }, 1000)
+    }
+  })
+
+    render(h(MyComponent), app)
+  </script>
+</body>
+
+</html>

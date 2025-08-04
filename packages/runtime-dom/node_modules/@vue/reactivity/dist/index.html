@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="test"></div>
+    <script type="module">
+        import {reactive, effect, ref,toRef, toRefs,computed,watch, watchEffect} from './reactivity.js';
+        // import {effect} from ''
+        let div = document.getElementById('test');
+        let obj = {name: 'jw', age: 30, flag: true, fname: {na: 'aaa'}}
+        const state1 = reactive(obj);
+        // let name = ref('aaa');
+        // effect(() => {
+        //     console.log(name.value);
+        // })
+        // setTimeout(() => {
+        //     debugger
+        //     name.value = 'qqq';
+        //     debugger
+
+        //     name.value = 'wwww'
+        // })
+        // effect(() => {
+        //     debugger
+        //     console.log(state1.name, state1.name);
+            
+        // })
+        
+        // let name = toRef(state1, 'name');
+        // name.value = 'cjc'
+        // let test = toRefs(state1);
+        // let test =  computed(() => {
+        //     console.log("kkkk");
+            
+        //     return 'test+' + state1.name;
+        // })
+        // let name = ref('cjc');
+        // watchEffect(() => {
+        //     console.log(state1.name, state1.age); 
+        // })
+
+        watch(state1, (newValue, oldValue, onCleanup) => {
+            // let flag = true;
+            // onCleanup(() => {
+            //     flag = false;
+            // })
+            console.log(newValue, oldValue);
+        }, {
+            deep: true,
+            // immediate: true
+        })
+        setTimeout(() => {
+            state1.name = 'abdf'
+        }, 2000)
+        
+    </script>
+</body>
+</html>

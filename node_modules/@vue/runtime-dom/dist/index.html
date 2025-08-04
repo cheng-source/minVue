@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="root"></div>
+    <div id="root2"></div>
+    <div class="name" id="text"></div>
+    <script type="module">
+      import {
+        h,
+        render,
+        Text,
+        Fragment,
+        ref,
+        getCurrentInstance, 
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+        onUpdated,
+        provide,
+        inject,
+        Teleport
+      } from "./runtime-dom.js";
+      // let vnode1 = h("h1", { a: 1 }, [
+      //   h("li", { key: "a" }, "a"),
+      //   h("li", { key: "b" }, "b"),
+      //   h("li", { key: "c" }, "c"),
+      //   h("li", { key: "d" }, "d"),
+      //   h("li", { key: "e" }, "e"),
+      //   h("li", { key: "f" }, "f"),
+      //   h("li", { key: "g" }, "g"),
+      // ]);
+      // let vnode2 = h("h1", [
+      //   h("li", { key: "a" }, "a"),
+      //   h("li", { key: "b" }, "b"),
+      //   h("li", { key: "e" }, "e"),
+      //   h("li", { key: "c" }, "c"),
+      //   h("li", { key: "d" }, "d"),
+      //   h("li", { key: "h" }, "h"),
+      //   h("li", { key: "f" }, "f"),
+      //   h("li", { key: "g" }, "g"),
+      // ]);
+
+      // const RenderComponent = {
+      //   props: {
+      //     address: String
+      //   },
+      //   render() {
+      //     return h(Text, this.address)
+      //   }
+      // }
+
+      // const VueComponent = {
+      //   data(){
+      //     return {flag: true}
+      //   },
+      //   render(proxy) {
+      //     return h(Fragment, [
+      //       h('button', {onClick: () => (this.flag = !this.flag)}, '点我啊'),
+      //       h(RenderComponent, {address: this.flag ? '北京': '上海'})
+      //     ])
+      //   }
+      // }
+
+      // const VueComponent = {
+      //   setup(props, {emit, attrs, expose, slots}) {
+
+      //     const a = ref(1);
+      //     setTimeout(() => {
+      //       a.value = 2;
+      //     }, 1000)
+
+      //     return {
+      //       a: a,
+      //     }
+      //   },
+      //   render(proxy) {
+      //     console.log("🚀 ~ render ~ proxy:", proxy)
+      //     return h('div', proxy.a)
+      //   }
+      // }
+
+      // const RenderComponent = {
+      //   render(proxy) {
+      //     return h(Fragment, [
+      //       proxy.$slots.footer('fff'),
+      //       proxy.$slots.header('hhh')
+      //     ])
+      //   }
+      // }
+
+      // const VueComponent = {
+      //   setup(props, {emit, attrs, expose, slots}) {
+      //     return (proxy) => {
+      //       return h(RenderComponent, null, {
+      //         header: (t) => h('div', 'header' + t),
+      //         footer: (t) => h('div', 'footer' + t)
+      //       })
+      //     }
+      //   }
+      // }
+      // const My = {
+      //   props: {
+      //     value: String
+      //   },
+      //   setup(props) {
+      //     console.log(getCurrentInstance(), 'child');
+      //     onBeforeMount(() => {
+      //       console.log('beforemount child');
+      //     });
+      //     onMounted(() => {
+      //       console.log('onmount child');
+      //     });
+      //     onBeforeUpdate(() => {
+      //       console.log('beforeUpdate child');
+      //     });
+      //     onUpdated(() => {
+      //       console.log('updated child');
+      //     });
+      //     const val = ref('a');
+
+      //     setTimeout(() => {
+      //       val.value = 'b';
+      //     })
+      //     return (proxy) => {
+      //       return h('div', props.value)
+      //     }
+      //   }
+      // }
+
+      // const VueComponent = {
+      //   setup(props, {emit, attrs, expose, slots}) {
+      //     console.log(getCurrentInstance(), 'parent');
+
+      //     onBeforeMount(() => {
+      //       console.log('beforemount parent');
+      //     });
+      //     onMounted(() => {
+      //       console.log('onmount parent');
+      //     });
+      //     onBeforeUpdate(() => {
+      //       console.log('beforeUpdate parent');
+      //     });
+      //     onUpdated(() => {
+      //       console.log('updated parent');
+      //     });
+      //     const val = ref('a');
+
+      //     setTimeout(() => {
+      //       val.value = 'b';
+      //     })
+      //     return (proxy) => {
+      //       return h(My, {value: val.value})
+      //     }
+      //   }
+      // }
+      // const My = {
+      //   props: {
+      //     a: Number
+      //   },
+      //   setup(props,{expose}) {
+
+      //     return (proxy) => {
+      //       return h('div', props.a)
+      //     }
+      //   }
+      // }
+
+      // const VueComponent = {
+      //   setup(props, {emit, attrs, expose, slots}) {
+      //     const comp = ref(null);
+      //     onMounted(() => {
+      //       console.log(comp.value);
+      //     })
+      //     return (proxy) => {
+      //       return h(My, { ref: comp, a:100})
+      //     }
+      //   }
+      // }
+
+      // function functionalComponent(props) {
+      //   return h('div', props.a + props.b)
+      // }
+
+      // const P3 = {
+      //   setup(props) {
+      //     const name = inject("name");
+      //       console.log(name);
+      //       const age = inject("age", 30);
+      //     return () => {
+      //       return h("div", [name.value, age]);
+      //     };
+      //   },
+      // };
+
+      // const P2 = {
+      //   setup(props) {
+      //     return () => {
+      //       return h(P3);
+      //     };
+      //   },
+      // };
+
+      // const P1 = {
+      //   setup(props) {
+      //     const name = ref("jw");
+      //     debugger
+      //     provide("name", name);
+      //     setTimeout(() => {
+      //       name.value = "handsome jw";
+      //     }, 1000);
+      //     return () => {
+      //       return h(P2);
+      //     };
+      //   },
+      // };
+      render(h(Teleport, {to: '#root'}, ['abc', 123]), app);
+      setTimeout(() => {
+        render(null, app);
+      }, 1000)
+    </script>
+  </body>
+</html>

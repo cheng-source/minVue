@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="root"></div>
+    <div id="root2"></div>
+    <div class="name" id="text"></div>
+    <script type="module">
+      import {
+        h,
+        render,
+        Text,
+        Fragment,
+        ref,
+        getCurrentInstance,
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+        onUpdated,
+        provide,
+        inject,
+        Teleport,
+        reactive,
+        toRefs,
+        openBlock,
+        createElementBlock,
+        toDisplayString,
+        createElementVNode
+      } from "./runtime-dom.js";
+
+      const MyComponent = {
+        setup() {
+          const state = reactive({ name: "jw" });
+          setTimeout(() => {
+            state.name = 'handsome jw';
+          }, 1000)
+          return {
+            ...toRefs(state)
+          }
+        },
+
+        render(_ctx) {
+          const vnode =
+            (openBlock(),
+            createElementBlock("div", null, [
+              createElementVNode("div", null, "abc"),
+              createElementVNode(
+                "span",
+                null,
+                toDisplayString(_ctx.name),
+                1 /* TEXT */
+              ),
+            ]));
+            console.log("🚀 ~ render ~ vnode:", vnode)
+
+            return vnode;
+        },
+      };
+
+      render(h(MyComponent),app);
+    </script>
+  </body>
+</html>

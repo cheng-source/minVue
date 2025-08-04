@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="app"></div>
+  <div id="root"></div>
+  <div id="root2"></div>
+  <div class="name" id="text"></div>
+  <style>
+    .x-enter-active,
+    .x-leave-active {
+      transition: opacity 3s ease;
+    }
+
+    .x-enter-from,
+    .x-leave-to {
+      opacity: 0;
+    }
+  </style>
+
+  <script type="module">
+    import {
+      h,
+      render,
+      Text,
+      Fragment,
+      ref,
+      getCurrentInstance,
+      onBeforeMount,
+      onMounted,
+      onBeforeUpdate,
+      onUpdated,
+      provide,
+      inject,
+      Teleport,
+      Transition
+    } from "./runtime-dom.js";
+
+    const props = {
+      name: "x",
+      onBeforeEnter() {
+        console.log( "beforenter",arguments);
+      },
+      onEnter(el, done) {
+        console.log("enter",arguments);
+      },
+      onLeave() {
+        console.log("leave",arguments);
+      },
+    };
+
+    render(
+      h(Transition, props, {
+        a:1,
+        default: () => {
+          return h("p", {
+            style: {
+              width: "100px",
+              height: "100px",
+              background: "blue",
+            },
+          });
+        },
+      }),
+      app
+    );
+
+    setTimeout(() => {
+      render(
+        h(Transition, props, {
+          b:2,
+          default: () => {
+            return h("div", {
+              style: {
+                width: "100px",
+                height: "100px",
+                background: "red",
+              },
+            });
+          },
+        }),
+        app
+      );
+    }, 1000);
+    setTimeout(() => {
+      render(
+        h(Transition, props, {
+          c:3,
+          default: () => {
+            return h("p", {
+              style: {
+                width: "100px",
+                height: "100px",
+                background: "blue",
+              },
+            });
+          },
+        }),
+        app
+      );
+    }, 2000);
+  </script>
+</body>
+
+</html>
